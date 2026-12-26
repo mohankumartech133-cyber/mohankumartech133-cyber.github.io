@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohan Kumar L | Python developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#17163f;--panel:#222159;--text:#f4f3ef;--soft:#a9aec4;--accent:#d9b56c;--line:#3b3a7c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--text);font:400 16px/1.7 Inter,system-ui,sans-serif}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.15;letter-spacing:-.02em}
+.wrap{max-width:860px;margin:auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:2;background:rgba(23,22,63,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:24px;overflow-x:auto;padding-block:16px;white-space:nowrap;font-size:14px;font-weight:500}
+nav a{color:var(--soft);text-decoration:none}
+nav a:hover{color:var(--text)}
+header{padding:96px 0 72px}
+h1{font-size:clamp(42px,11vw,76px);font-weight:700}
+header p{color:var(--soft);max-width:32em;margin:22px 0 34px;font-size:18px}
+.btn{display:inline-block;padding:12px 24px;border-radius:8px;border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:600;font-size:15px;margin:0 8px 12px 0;transition:border-color .2s,transform .2s}
+.btn:hover{border-color:var(--accent);transform:translateY(-2px)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font-size:28px;margin-bottom:28px;font-weight:700}
+h3{font-size:19px;margin-bottom:10px;font-weight:500}
+.project{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px;margin-bottom:20px;transition:border-color .2s}
+.project:hover{border-color:var(--accent)}
+.project p{color:var(--soft)}
+.project .links{display:flex;gap:28px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-weight:600;font-size:15px}
+.project .links a{text-decoration:none}
+dl div{padding:18px 0;border-bottom:1px solid var(--line)}
+dt{font-weight:600}
+dd{color:var(--soft)}
+footer{padding:36px 24px;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+header h1,header p,header .btn,header .typing{animation:rise .8s both}
+header .typing{animation-delay:.15s;color:var(--accent);font:500 20px Sora,sans-serif;margin-top:14px;min-height:1.7em}
+header p{animation-delay:.3s}header .btn{animation-delay:.45s}
+h1{background:linear-gradient(100deg,#f4f3ef 35%,#d9b56c 50%,#f4f3ef 65%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+header h1{animation:rise .8s both,shine 3s .8s both}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+.js .reveal{opacity:0;transform:translateY(32px);transition:opacity .7s,transform .7s,border-color .2s}
+.js .reveal.show{opacity:1;transform:none}
+.project{background:radial-gradient(260px at var(--x,50%) var(--y,-40%),rgba(217,181,108,.16),transparent),var(--panel)}
+.js .project.show:hover,.js .project.show:active{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.4);border-color:var(--accent)}
+#bar{position:fixed;top:0;left:0;height:3px;background:var(--accent);z-index:3;width:0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.js .reveal{opacity:1;transform:none}}
+
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:36px}
+.facts div,.box{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px;backdrop-filter:blur(10px)}
+.facts dt{color:var(--soft);font-weight:400;font-size:13px}.facts dd{color:var(--text);font-weight:600}
+.facts div{border-bottom:1px solid rgba(255,255,255,.12)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.box p{color:var(--soft)}
+#cloud{position:relative;height:300px;margin-bottom:24px}
+#cloud span{position:absolute;left:50%;top:50%;font:500 17px Sora,sans-serif;white-space:nowrap}
+.marquee{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);padding:18px 0;font:700 30px Sora,sans-serif}
+.marquee a{display:inline-block;text-decoration:none;animation:slide 14s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+input,textarea{width:100%;margin-bottom:12px;padding:14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit}
+button.btn{cursor:pointer;font-family:inherit}
+.shot{display:block;width:100%;height:240px;object-fit:cover;object-position:left top;border-radius:8px;background:#fff;margin-bottom:18px}
+
+/* enhanced look */
+#aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+#aurora i{position:absolute;width:75vmax;height:75vmax;border-radius:50%;opacity:.45;animation:drift 16s ease-in-out infinite alternate}
+#aurora i:nth-child(1){background:radial-gradient(closest-side,#7c5cff,transparent);top:-30vmax;left:-25vmax}
+#aurora i:nth-child(2){background:radial-gradient(closest-side,#14b8d4,transparent);top:20%;right:-40vmax;animation-delay:-6s}
+#aurora i:nth-child(3){background:radial-gradient(closest-side,#e0569b,transparent);bottom:-35vmax;left:-15vmax;animation-delay:-11s}
+@keyframes drift{to{transform:translate(18vmax,14vmax) scale(1.25)}}
+.avatar{width:104px;height:104px;border-radius:50%;margin-bottom:26px;padding:3px;position:relative;display:grid;place-items:center;font:700 30px Sora,sans-serif}
+.avatar::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#d9b56c,#7c5cff,#14b8d4,#e0569b,#d9b56c);animation:turn 4s linear infinite}
+.avatar span{position:relative;width:100%;height:100%;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+@keyframes turn{to{transform:rotate(1turn)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px;text-align:center}
+.stats div{padding:16px 6px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.stats b{display:block;font:700 30px Sora,sans-serif;color:var(--accent)}
+.stats small{color:var(--soft);font-size:12px}
+.btn.main{background:linear-gradient(100deg,#d9b56c,#ffe3a6,#d9b56c);background-size:200% 100%;animation:rise .8s .45s both,flow 3s linear infinite}
+@keyframes flow{to{background-position:-200% 0}}
+h2::after{content:"";display:block;width:54px;height:3px;margin-top:10px;border-radius:3px;background:linear-gradient(90deg,#d9b56c,#7c5cff,transparent)}
+.project,.box{backdrop-filter:blur(14px);will-change:transform}
+.box{transition:border-color .25s,box-shadow .25s,transform .25s}
+.box:hover,.box:active{border-color:var(--accent);box-shadow:0 0 28px rgba(124,92,255,.35);transform:translateY(-5px)}
+.shot{transition:transform .5s}.project:hover .shot,.project:active .shot{transform:scale(1.04)}
+.tap{position:fixed;width:12px;height:12px;border:2px solid var(--accent);border-radius:50%;pointer-events:none;z-index:4;animation:pop .6s ease-out forwards}
+@keyframes pop{to{transform:scale(6);opacity:0}}
+@media(prefers-reduced-motion:reduce){.tap{display:none}}
+.art{position:relative;overflow:hidden;border-radius:14px;background:linear-gradient(135deg,var(--c1),var(--c2));aspect-ratio:5/3;align-self:center}
+.art svg{position:relative;width:100%;height:100%;display:block;filter:drop-shadow(0 12px 10px #0007)}
+.floor{position:absolute;left:-50%;right:-50%;bottom:0;height:60%;background:linear-gradient(#ffffff30 1px,transparent 1px) 0 0/100% 22px,linear-gradient(90deg,#ffffff30 1px,transparent 1px) 0 0/22px 100%;transform:perspective(220px) rotateX(58deg);transform-origin:bottom}
+.fl{animation:float 3.4s ease-in-out infinite alternate}@keyframes float{to{translate:0 -9px}}
+.route{animation:dash 1.2s linear infinite}@keyframes dash{to{stroke-dashoffset:-19}}
+.glow{animation:blink 1.6s ease-in-out infinite alternate}@keyframes blink{to{opacity:.35}}
+.bar{transform-box:fill-box;transform-origin:bottom;animation:grow 2.2s ease-in-out infinite alternate}@keyframes grow{from{transform:scaleY(.65)}}
+.drive{animation:drive 2.8s ease-in-out infinite alternate}@keyframes drive{from{translate:-6px 0}to{translate:2px -4px}}
+.art{margin-bottom:18px}
+.feat-list{margin:14px 0 0 18px;color:var(--soft);font-size:15px}.feat-list li::marker{color:var(--accent)}
+.project .stack{margin-top:12px;color:var(--accent);font-weight:600;font-size:13px}
+@media(prefers-reduced-motion:reduce){.art *{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas id="bg" aria-hidden="true"></canvas><div id="bar"></div>
+<nav><div class="wrap"><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></div></nav>
+<main class="wrap">
+<header>
+  <div class="avatar" aria-hidden="true"><span>MK</span></div>
+  <h1>Mohan Kumar L</h1>
+  <div class="typing" id="typing">Python developer</div>
+  <p>Computer Science graduate building practical web applications with Python, Flask and SQL, from database design to a live, working product.</p>
+  <a class="btn main" href="#projects">See projects</a>
+  <a class="btn" href="#contact">Get in touch</a>
+  <dl class="facts">
+    <div><dt>Based in</dt><dd>Coimbatore, India</dd></div>
+    <div><dt>Builds</dt><dd>Web apps</dd></div>
+    <div><dt>Main stack</dt><dd>Python, Flask, SQL</dd></div>
+    <div><dt>Looking for</dt><dd>Developer roles</dd></div>
+  </dl>
+  <div class="stats">
+    <div><b data-n="5">5</b><small>Live projects</small></div>
+    <div><b data-n="5">5</b><small>Code repos</small></div>
+    <div><b data-n="10">10</b><small>Tools and skills</small></div>
+  </div>
+</header>
+
+<section id="about">
+  <h2>About</h2>
+  <p>I am a B.Sc Computer Science graduate with a strong interest in software development and databases. I enjoy turning everyday business needs into simple, reliable tools. My recent projects handle online shopping, order tracking, helpdesk tickets, employee leave and inventory, each with search or status workflows and reports. I am looking for a developer role where I can contribute, keep learning and grow with the team.</p>
+</section>
+
+<section id="services">
+  <h2>What I do</h2>
+  <div class="grid"><div class="box reveal2"><h3>Web applications</h3><p>Flask apps with forms, search, reports and CSV export.</p></div><div class="box reveal2"><h3>Database work</h3><p>Tables, joins and report queries in SQL.</p></div><div class="box reveal2"><h3>Front end</h3><p>React interfaces that work with a back end.</p></div></div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <article class="project">
+    <div class="art" style="--c1:#4b2bd6;--c2:#c2367f" role="img" aria-label="Online shop with product cards and a cart"><div class="floor"></div><svg viewBox="0 0 400 240" aria-hidden="true"><g transform="translate(22 62)"><g class="fl" style="animation-delay:0.0s"><rect width="72" height="112" rx="10" fill="#111a35" stroke="#ffffff33"/><g fill="none" stroke="#8b7bff" stroke-width="2.5"><rect x="14" y="24" width="44" height="24" rx="4"/><path d="M20 31h4m6 0h4m6 0h4m6 0h2M22 40h28"/></g><text x="36" y="76" text-anchor="middle" font-size="9" font-family="JetBrains Mono,monospace" font-weight="700" fill="#fff">Keyboard</text><text x="36" y="90" text-anchor="middle" font-size="10" font-family="JetBrains Mono,monospace" font-weight="700" fill="#fff" opacity=".7">Rs.750</text><rect x="12" y="97" width="48" height="9" rx="4.5" fill="#8b7bff"/></g></g><g transform="translate(106 62)"><g class="fl" style="animation-delay:-0.9s"><rect width="72" height="112" rx="10" fill="#111a35" stroke="#ffffff33"/><g fill="none" stroke="#2ee6d6" stroke-width="2.5"><path d="M18 44v-8a18 18 0 0 1 36 0v8"/><rect x="14" y="38" width="10" height="16" rx="4"/><rect x="48" y="38" width="10" height="16" rx="4"/></g><text x="36" y="76" text-anchor="middle" font-size="9" font-family="JetBrains Mono,monospace" font-weight="700" fill="#fff">Headphone</text><text x="36" y="90" text-anchor="middle" font-size="10" font-family="JetBrains Mono,monospace" font-weight="700" fill="#fff" opacity=".7">Rs.1200</text><rect x="12" y="97" width="48" height="9" rx="4.5" fill="#2ee6d6"/></g></g><g transform="translate(190 62)"><g class="fl" style="animation-delay:-1.8s"><rect width="72" height="112" rx="10" fill="#111a35" stroke="#ffffff33"/><g fill="none" stroke="#ff6fb5" stroke-width="2.5"><rect x="22" y="14" width="28" height="44" rx="5"/><circle cx="36" cy="44" r="8"/><circle cx="36" cy="24" r="3"/></g><text x="36" y="76" text-anchor="middle" font-size="9" font-family="JetBrains Mono,monospace" font-weight="700" fill="#fff">Speaker</text><text x="36" y="90" text-anchor="middle" font-size="10" font-family="JetBrains Mono,monospace" font-weight="700" fill="#fff" opacity=".7">Rs.1800</text><rect x="12" y="97" width="48" height="9" rx="4.5" fill="#ff6fb5"/></g></g><g class="drive"><path d="M286 96h14l12 46h48l10-32h-64" fill="none" stroke="#ffd166" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="318" cy="158" r="7" fill="#ffd166"/><circle cx="352" cy="158" r="7" fill="#ffd166"/><g class="fl" style="animation-delay:-1s"><path d="M320 100l14 -7.0l14 7.0l-14 7.0z" fill="#2ee6d6"/><path d="M320 100l14 7.0v14l-14 -7.0z" fill="#2ee6d6" opacity=".65"/><path d="M348 100l-14 7.0v14l14 -7.0z" fill="#2ee6d6" opacity=".4"/></g><circle cx="366" cy="92" r="13" fill="#ff6fb5"/><text x="366" y="97" text-anchor="middle" font-size="13" font-family="JetBrains Mono,monospace" font-weight="700" fill="#fff">3</text></g></svg></div>
+    <h3>Online Shopping Web Application</h3>
+    <p>A complete online store with separate customer and admin sides.</p>
+    <ul class="feat-list"><li>Register and login with hashed passwords</li><li>Product search by name or category</li><li>Cart and order history</li><li>Admin panel: add products, change prices, update order status</li><li>Admin page blocked for normal users (403)</li></ul>
+    <p class="stack">Python · Flask · SQLite</p>
+    <div class="links"><a href="https://mohankumarl.pythonanywhere.com/shop">Open app</a><a href="https://github.com/mohankumartech133-cyber/online-shopping-flask">GitHub code</a></div>
+  </article>
+  <article class="project">
+    <div class="art" style="--c1:#0b6b8a;--c2:#2b2f8f" role="img" aria-label="Delivery truck moving along an order route"><div class="floor"></div><svg viewBox="0 0 400 240" aria-hidden="true"><path class="route" d="M40 180C110 60 190 210 250 110S340 70 366 56" fill="none" stroke="#2ee6d6" stroke-width="4" stroke-dasharray="10 9"/><circle cx="40" cy="180" r="10" fill="#111a35" stroke="#2ee6d6" stroke-width="4"/><text x="40" y="210" text-anchor="middle" font-size="11" font-family="JetBrains Mono,monospace" font-weight="700" fill="#fff">Placed</text><circle cx="190" cy="150" r="10" fill="#111a35" stroke="#2ee6d6" stroke-width="4"/><text x="190" y="180" text-anchor="middle" font-size="11" font-family="JetBrains Mono,monospace" font-weight="700" fill="#fff">Shipped</text><circle cx="366" cy="56" r="10" fill="#111a35" stroke="#2ee6d6" stroke-width="4"/><text x="350" y="86" text-anchor="middle" font-size="11" font-family="JetBrains Mono,monospace" font-weight="700" fill="#fff">Delivered</text><g><rect x="-30" y="-22" width="38" height="28" rx="4" fill="#8b7bff"/><path d="M10 -12h14l10 11v7H10z" fill="#ffd166"/><circle cx="-18" cy="8" r="7" fill="#fff"/><circle cx="22" cy="8" r="7" fill="#fff"/><animateMotion dur="6s" repeatCount="indefinite" path="M40 180C110 60 190 210 250 110S340 70 366 56"/></g><g class="fl" style="animation-delay:0s"><path d="M60 56l26 -13.0l26 13.0l-26 13.0z" fill="#ff6fb5"/><path d="M60 56l26 13.0v26l-26 -13.0z" fill="#ff6fb5" opacity=".65"/><path d="M112 56l-26 13.0v26l26 -13.0z" fill="#ff6fb5" opacity=".4"/></g><g class="fl" style="animation-delay:-1.4s"><path d="M112 42l17 -8.5l17 8.5l-17 8.5z" fill="#ffd166"/><path d="M112 42l17 8.5v17l-17 -8.5z" fill="#ffd166" opacity=".65"/><path d="M146 42l-17 8.5v17l17 -8.5z" fill="#ffd166" opacity=".4"/></g></svg></div>
+    <h3>Order Management and Issue Tracking</h3>
+    <p>Create, search and update orders, with daily and monthly reports, delayed order detection and CSV export.</p>
+    <ul class="feat-list"><li>Create, search and update orders</li><li>Daily and monthly reports</li><li>Delayed order detection</li><li>CSV export</li></ul>
+    <p class="stack">Python · Flask · SQLite</p>
+    <div class="links"><a href="https://mohankumarl.pythonanywhere.com">Open app</a><a href="https://github.com/mohankumartech133-cyber/Order-tracking-system-">GitHub code</a></div>
+  </article>
+  <article class="project">
+    <div class="art" style="--c1:#8a2b6e;--c2:#2b2f8f" role="img" aria-label="Support tickets with priority labels and a headset"><div class="floor"></div><svg viewBox="0 0 400 240" aria-hidden="true"><g transform="translate(36 34)"><g class="fl" style="animation-delay:0s"><rect width="220" height="50" rx="10" fill="#111a35" stroke="#ffffff33"/><rect width="7" height="50" rx="3" fill="#ff5d73"/><text x="20" y="30" font-size="12" font-family="JetBrains Mono,monospace" font-weight="700" fill="#fff">#103 Login error</text><rect x="150" y="16" width="58" height="18" rx="9" fill="#ff5d73"/><text x="179" y="29" text-anchor="middle" font-size="9" font-family="JetBrains Mono,monospace" font-weight="700" fill="#10162c">HIGH</text></g></g><g transform="translate(54 96)"><g class="fl" style="animation-delay:-1s"><rect width="220" height="50" rx="10" fill="#111a35" stroke="#ffffff33"/><rect width="7" height="50" rx="3" fill="#ffd166"/><text x="20" y="30" font-size="12" font-family="JetBrains Mono,monospace" font-weight="700" fill="#fff">#102 Printer</text><rect x="150" y="16" width="58" height="18" rx="9" fill="#ffd166"/><text x="179" y="29" text-anchor="middle" font-size="9" font-family="JetBrains Mono,monospace" font-weight="700" fill="#10162c">MEDIUM</text></g></g><g transform="translate(72 158)"><g class="fl" style="animation-delay:-2s"><rect width="220" height="50" rx="10" fill="#111a35" stroke="#ffffff33"/><rect width="7" height="50" rx="3" fill="#2ee6a6"/><text x="20" y="30" font-size="12" font-family="JetBrains Mono,monospace" font-weight="700" fill="#fff">#101 New mail ID</text><rect x="150" y="16" width="58" height="18" rx="9" fill="#2ee6a6"/><text x="179" y="29" text-anchor="middle" font-size="9" font-family="JetBrains Mono,monospace" font-weight="700" fill="#10162c">LOW</text></g></g><g class="fl" style="animation-delay:-2s" fill="none" stroke="#8b7bff" stroke-width="9" stroke-linecap="round"><path d="M300 134v-20a36 36 0 0 1 72 0v20"/><path d="M302 122v26M370 122v26" stroke-width="18"/><path d="M370 154q0 26-30 26" stroke-width="5"/><circle cx="334" cy="180" r="4" fill="#2ee6d6" stroke="#2ee6d6"/></g></svg></div>
+    <h3>Helpdesk Ticket Tracking</h3>
+    <p>Priority-based support tickets with status updates, search and an overdue report.</p>
+    <ul class="feat-list"><li>Priority-based support tickets</li><li>Ticket status updates</li><li>Search tickets</li><li>Overdue report</li></ul>
+    <p class="stack">Python · Flask · SQLite</p>
+    <div class="links"><a href="https://mohankumarl.pythonanywhere.com/helpdesk/">Open app</a><a href="https://github.com/mohankumartech133-cyber/helpdesk-ticket-system">GitHub code</a></div>
+  </article>
+  <article class="project">
+    <div class="art" style="--c1:#0f7a63;--c2:#27327f" role="img" aria-label="Calendar with approved leave days"><div class="floor"></div><svg viewBox="0 0 400 240" aria-hidden="true"><g transform="translate(46 30)"><rect width="230" height="182" rx="14" fill="#111a35" stroke="#ffffff33"/><path d="M0 44V14Q0 0 14 0h202q14 0 14 14v30z" fill="#8b7bff"/><text x="115" y="28" text-anchor="middle" font-size="14" font-family="JetBrains Mono,monospace" font-weight="700" fill="#fff">LEAVE PLANNER</text><rect class="" style="animation-delay:0.0s" x="14" y="58" width="22" height="22" rx="5" fill="#ffffff1c"/><rect class="" style="animation-delay:0.25s" x="44" y="58" width="22" height="22" rx="5" fill="#ffffff1c"/><rect class="" style="animation-delay:0.5s" x="74" y="58" width="22" height="22" rx="5" fill="#ffffff1c"/><rect class="" style="animation-delay:0.75s" x="104" y="58" width="22" height="22" rx="5" fill="#ffffff1c"/><rect class="" style="animation-delay:1.0s" x="134" y="58" width="22" height="22" rx="5" fill="#ffffff1c"/><rect class="" style="animation-delay:1.25s" x="164" y="58" width="22" height="22" rx="5" fill="#ffffff1c"/><rect class="" style="animation-delay:1.5s" x="194" y="58" width="22" height="22" rx="5" fill="#ffffff1c"/><rect class="" style="animation-delay:0.0s" x="14" y="87" width="22" height="22" rx="5" fill="#ffffff1c"/><rect class="glow" style="animation-delay:0.25s" x="44" y="87" width="22" height="22" rx="5" fill="#2ee6a6"/><rect class="glow" style="animation-delay:0.5s" x="74" y="87" width="22" height="22" rx="5" fill="#2ee6a6"/><rect class="glow" style="animation-delay:0.75s" x="104" y="87" width="22" height="22" rx="5" fill="#2ee6a6"/><rect class="" style="animation-delay:1.0s" x="134" y="87" width="22" height="22" rx="5" fill="#ffffff1c"/><rect class="" style="animation-delay:1.25s" x="164" y="87" width="22" height="22" rx="5" fill="#ffffff1c"/><rect class="" style="animation-delay:1.5s" x="194" y="87" width="22" height="22" rx="5" fill="#ffffff1c"/><rect class="" style="animation-delay:0.0s" x="14" y="116" width="22" height="22" rx="5" fill="#ffffff1c"/><rect class="" style="animation-delay:0.25s" x="44" y="116" width="22" height="22" rx="5" fill="#ffffff1c"/><rect class="" style="animation-delay:0.5s" x="74" y="116" width="22" height="22" rx="5" fill="#ffffff1c"/><rect class="" style="animation-delay:0.75s" x="104" y="116" width="22" height="22" rx="5" fill="#ffffff1c"/><rect class="" style="animation-delay:1.0s" x="134" y="116" width="22" height="22" rx="5" fill="#ffffff1c"/><rect class="" style="animation-delay:1.25s" x="164" y="116" width="22" height="22" rx="5" fill="#ffffff1c"/><rect class="" style="animation-delay:1.5s" x="194" y="116" width="22" height="22" rx="5" fill="#ffffff1c"/><rect class="" style="animation-delay:0.0s" x="14" y="145" width="22" height="22" rx="5" fill="#ffffff1c"/><rect class="" style="animation-delay:0.25s" x="44" y="145" width="22" height="22" rx="5" fill="#ffffff1c"/><rect class="" style="animation-delay:0.5s" x="74" y="145" width="22" height="22" rx="5" fill="#ffffff1c"/><rect class="" style="animation-delay:0.75s" x="104" y="145" width="22" height="22" rx="5" fill="#ffffff1c"/><rect class="" style="animation-delay:1.0s" x="134" y="145" width="22" height="22" rx="5" fill="#ffffff1c"/><rect class="" style="animation-delay:1.25s" x="164" y="145" width="22" height="22" rx="5" fill="#ffffff1c"/><rect class="" style="animation-delay:1.5s" x="194" y="145" width="22" height="22" rx="5" fill="#ffffff1c"/></g><g class="fl"><circle cx="322" cy="92" r="38" fill="#2ee6a6"/><path d="M304 93l13 13 24-27" fill="none" stroke="#10162c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g><g class="fl" style="animation-delay:-1.5s"><rect x="290" y="156" width="82" height="28" rx="14" fill="#ff6fb5"/><text x="331" y="175" text-anchor="middle" font-size="11" font-family="JetBrains Mono,monospace" font-weight="700" fill="#fff">Approved</text></g></svg></div>
+    <h3>Employee Leave Management</h3>
+    <p>Apply, approve or reject leave, with balance checks, monthly report and CSV export.</p>
+    <ul class="feat-list"><li>Apply, approve or reject leave</li><li>Leave balance check</li><li>Monthly report</li><li>CSV export</li></ul>
+    <p class="stack">Python · Flask · SQLite</p>
+    <div class="links"><a href="https://mohankumarl.pythonanywhere.com/leave/">Open app</a><a href="https://github.com/mohankumartech133-cyber/employee-leave-management">GitHub code</a></div>
+  </article>
+  <article class="project">
+    <div class="art" style="--c1:#9a5b12;--c2:#3b2b7f" role="img" aria-label="Stock boxes, bar chart and low stock alert"><div class="floor"></div><svg viewBox="0 0 400 240" aria-hidden="true"><g class="fl" style="animation-delay:0s"><path d="M40 130l34 -17.0l34 17.0l-34 17.0z" fill="#ffd166"/><path d="M40 130l34 17.0v34l-34 -17.0z" fill="#ffd166" opacity=".65"/><path d="M108 130l-34 17.0v34l34 -17.0z" fill="#ffd166" opacity=".4"/></g><g class="fl" style="animation-delay:-1s"><path d="M108 130l34 -17.0l34 17.0l-34 17.0z" fill="#8b7bff"/><path d="M108 130l34 17.0v34l-34 -17.0z" fill="#8b7bff" opacity=".65"/><path d="M176 130l-34 17.0v34l34 -17.0z" fill="#8b7bff" opacity=".4"/></g><g class="fl" style="animation-delay:-2s"><path d="M74 88l34 -17.0l34 17.0l-34 17.0z" fill="#2ee6d6"/><path d="M74 88l34 17.0v34l-34 -17.0z" fill="#2ee6d6" opacity=".65"/><path d="M142 88l-34 17.0v34l34 -17.0z" fill="#2ee6d6" opacity=".4"/></g><rect class="bar" style="animation-delay:0.0s" x="216" y="100" width="26" height="96" rx="5" fill="#2ee6a6"/><rect class="bar" style="animation-delay:0.2s" x="256" y="126" width="26" height="70" rx="5" fill="#2ee6a6"/><rect class="bar" style="animation-delay:0.4s" x="296" y="76" width="26" height="120" rx="5" fill="#2ee6a6"/><rect class="bar" style="animation-delay:0.6000000000000001s" x="336" y="168" width="26" height="28" rx="5" fill="#ff5d73"/><path d="M205 198h178" stroke="#ffffff55" stroke-width="2"/><g class="fl"><path d="M349 108l24 42h-48z" fill="#ff5d73"/><path d="M349 123v12m0 7v1" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g><text x="290" y="220" text-anchor="middle" font-size="11" font-family="JetBrains Mono,monospace" font-weight="700" fill="#fff">LOW STOCK ALERT</text></svg></div>
+    <h3>Inventory and Stock Alert</h3>
+    <p>Stock in and stock out tracking with low stock alerts, search and supplier report.</p>
+    <ul class="feat-list"><li>Stock in and stock out tracking</li><li>Low stock alerts</li><li>Search</li><li>Supplier report</li></ul>
+    <p class="stack">Python · Flask · SQLite</p>
+    <div class="links"><a href="https://mohankumarl.pythonanywhere.com/inventory/">Open app</a><a href="https://github.com/mohankumartech133-cyber/inventory-stock-system">GitHub code</a></div>
+  </article>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div id="cloud" aria-hidden="true"></div>
+  <dl>
+    <div><dt>Languages and frameworks</dt><dd>Python, Flask, Django, React, Node.js</dd></div>
+    <div><dt>Database</dt><dd>SQL, MySQL, SQLite</dd></div>
+    <div><dt>Tools</dt><dd>GitHub, MS Excel, Outlook</dd></div>
+  </dl>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <dl>
+    <div><dt>B.Sc Computer Science (2020–2023)</dt><dd>RVS College of Arts and Science, Sulur, Coimbatore<br>CGPA 7.35 | 72.73%</dd></div>
+    <div><dt>Higher Secondary, 12th (2020)</dt><dd>Ramakrishna Higher Secondary School, Tirupattur<br>52.83%</dd></div>
+    <div><dt>SSLC, 10th</dt><dd>Ramakrishna Higher Secondary School, Tirupattur<br>71.8%</dd></div>
+  </dl>
+</section>
+
+<section id="process">
+  <h2>How I work</h2>
+  <div class="grid"><div class="box reveal2"><h3>1. Understand</h3><p>Find out who uses the app and what they need.</p></div><div class="box reveal2"><h3>2. Plan</h3><p>Sketch the screens and database tables.</p></div><div class="box reveal2"><h3>3. Build</h3><p>Build one feature at a time.</p></div><div class="box reveal2"><h3>4. Test and ship</h3><p>Check on a phone, then publish.</p></div></div>
+</section>
+
+<div class="marquee"><a href="#contact">Have a project? ✦ Let’s talk ✦ Have a project? ✦ Let’s talk ✦ Have a project? ✦ Let’s talk ✦ Have a project? ✦ Let’s talk ✦ </a></div>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>I am looking for developer roles. Write to me and I will reply.</p>
+  <form id="msg" style="margin-bottom:28px">
+    <input name="n" placeholder="Your name" aria-label="Your name" required>
+    <textarea name="m" rows="4" placeholder="Message" aria-label="Message" required></textarea>
+    <button class="btn main">Open in email app</button>
+  </form>
+  <dl style="margin:16px 0 28px;overflow-wrap:anywhere">
+    <div><dt>Email</dt><dd><a href="mailto:mohankumartech133@gmail.com">mohankumartech133@gmail.com</a></dd></div>
+    <div><dt>Phone</dt><dd><a href="tel:+916380011249">+91 63800 11249</a></dd></div>
+    <div><dt>LinkedIn</dt><dd><a href="https://linkedin.com/in/mohan-kumar-l-7856ba25b">linkedin.com/in/mohan-kumar-l-7856ba25b</a></dd></div>
+    <div><dt>GitHub</dt><dd><a href="https://github.com/mohankumartech133-cyber">github.com/mohankumartech133-cyber</a></dd></div>
+    <div><dt>Location</dt><dd>Coimbatore, Tamil Nadu</dd></div>
+  </dl>
+  <a class="btn main" href="mailto:mohankumartech133@gmail.com">Email me</a>
+</section>
+</main>
+<footer class="wrap">Mohan Kumar L, 2026</footer>
+<script>
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Scroll reveal
+if('IntersectionObserver' in window){
+  document.documentElement.classList.add('js');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}}));
+  document.querySelectorAll('section h2, section p, .project, dl div').forEach(el=>{el.classList.add('reveal');io.observe(el)});
+}
+// Scroll progress bar
+addEventListener('scroll',()=>{const d=document.documentElement;bar.style.width=scrollY/(d.scrollHeight-innerHeight)*100+'%'},{passive:true});
+// Card spotlight
+document.querySelectorAll('.project').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}));
+if(!calm){
+  // Typing effect
+  const words=['Python developer','Flask web apps','SQL and databases'];let w=0,i=0,dir=1;
+  (function type(){const t=words[w];i+=dir;typing.textContent=t.slice(0,i)||'\u00a0';let wait=dir>0?90:45;
+    if(i===t.length){dir=-1;wait=1600}else if(i===0){dir=1;w=(w+1)%words.length}
+    setTimeout(type,wait)})();
+  // Particle background
+  const x=bg.getContext('2d');let pts=[],W,H;
+  function size(){W=bg.width=innerWidth;H=bg.height=innerHeight}
+  size();addEventListener('resize',size);
+  for(let n=0;n<45;n++)pts.push({x:Math.random()*W,y:Math.random()*H,a:(Math.random()-.5)*.3,b:(Math.random()-.5)*.3});
+  (function draw(){x.clearRect(0,0,W,H);
+    pts.forEach((p,n)=>{p.x=(p.x+p.a+W)%W;p.y=(p.y+p.b+H)%H;
+      x.fillStyle='rgba(217,181,108,.55)';x.fillRect(p.x,p.y,2,2);
+      for(let m=n+1;m<pts.length;m++){const q=pts[m],d=Math.hypot(p.x-q.x,p.y-q.y);
+        if(d<110){x.strokeStyle='rgba(217,181,108,'+(1-d/110)*.18+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}});
+    requestAnimationFrame(draw)})();
+}
+</script>
+<script>
+msg.addEventListener('submit',e=>{e.preventDefault();location.href='mailto:mohankumartech133@gmail.com?subject='+encodeURIComponent('Portfolio message from '+msg.n.value)+'&body='+encodeURIComponent(msg.m.value)});
+// Spinning skills sphere
+const tags=['Python','Flask','Django','React','Node.js','SQL','MySQL','SQLite','GitHub','Excel'].map(t=>{const e=document.createElement('span');e.textContent=t;cloud.appendChild(e);return e});
+let turn=0;
+(function spin(){const R=Math.min(cloud.clientWidth/2-45,135);
+  tags.forEach((e,i)=>{const y=1-(i+.5)/tags.length*2,r=Math.sqrt(1-y*y),a=i*2.4+turn,z=Math.sin(a)*r;
+    e.style.transform=`translate(-50%,-50%) translate(${Math.cos(a)*r*R}px,${y*R}px) scale(${.8+z*.25})`;e.style.opacity=.65+z*.35});
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){turn+=.006;requestAnimationFrame(spin)}})();
+</script>
+<script>
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  // count-up numbers
+  document.querySelectorAll('[data-n]').forEach(e=>{const n=+e.dataset.n,t0=performance.now();
+    (function up(t){const p=Math.min(Math.max((t-t0)/1500,0),1);e.textContent=Math.round(n*p);if(p<1)requestAnimationFrame(up)})(t0)});
+  // tap ripple
+  addEventListener('pointerdown',ev=>{const d=document.createElement('span');d.className='tap';d.style.left=ev.clientX-6+'px';d.style.top=ev.clientY-6+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),600)});
+  // 3D tilt on project cards
+  document.querySelectorAll('.project').forEach(c=>{
+    c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      c.style.transform=`perspective(800px) rotateX(${-y*7}deg) rotateY(${x*9}deg) translateY(-4px)`});
+    ['pointerleave','pointerup','pointercancel'].forEach(n=>c.addEventListener(n,()=>c.style.transform=''))});
+}
+</script>
+</body>
+</html>
